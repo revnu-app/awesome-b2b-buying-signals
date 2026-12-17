@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find B2B buying signals | Revnu</title>
+<meta name="description" content="Find companies to research using 20 public sources for hiring, expansion, funding, contracts and technology changes. Includes a free prospect tracker.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f9f5;color:#17382e;font:16px/1.55 system-ui,sans-serif}
+main,header,footer{max-width:1040px;margin:auto;padding:0 24px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:24px}
+header{border-bottom:1px solid #ccd7cd}a{color:#126044;text-underline-offset:4px}header strong{font-size:24px;letter-spacing:-1px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(38px,6vw,68px);max-width:850px;margin:44px 0 20px}h2{font-size:30px;margin:38px 0 12px}h3{font-size:22px}
+.intro{font-size:20px;max-width:730px}.sample{margin-top:28px;padding:22px;background:#e6efdf;border-left:4px solid #478365}.sample p{margin:6px 0}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}button,input,.cta{font:inherit;border-radius:8px;padding:9px 14px;border:1px solid #adbdb0;background:white;color:#183e33}button{cursor:pointer}button[aria-pressed=true],.cta{background:#174939;color:white;border-color:#174939}.cta{display:inline-block;text-decoration:none;font-weight:600;margin:14px 0}
+input{width:100%;margin-bottom:12px}article{border-top:1px solid #ccd7cd;display:grid;grid-template-columns:31% 1fr;gap:24px;padding:24px 0}article p+p{margin-top:9px}small{display:block;color:#52675f;margin-top:8px}section{padding:22px 0;border-top:1px solid #ccd7cd}section h2{margin-top:0}footer{border-top:1px solid #ccd7cd;font-size:14px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #bf6924;outline-offset:3px}
+@media(max-width:620px){article{grid-template-columns:1fr;gap:10px}header,main,footer{padding-inline:18px}nav{gap:6px}button{padding:8px 11px}}
+</style>
+</head>
+<body>
+<header><strong>Revnu</strong><a href="https://github.com/revnu-app/awesome-b2b-buying-signals" target="_blank" rel="noopener">View on GitHub ↗</a></header>
+<main>
+<h1>Which companies have a reason to buy now?</h1>
+<p class="intro">Look for a change that makes your product useful. Explore 20 public sources and learn how to check what each one tells you.</p>
+<div class="sample"><strong>Example · You sell scheduling software to swim schools</strong>
+<p>Bay Swim announces a second pool. Look at both timetables. Do the same coaches teach at both sites? If so, ask how the school handles clashes. If the first pool is closing, move on.</p>
+<small>Bay Swim is fictional. An announcement gives you a question to investigate. It does not prove the school wants to buy.</small></div>
+<h2>Find a source</h2>
+<nav aria-label="Filter sources by type"></nav>
+<input type="search" aria-label="Search sources and examples" placeholder="Search for hiring, UK, funding, software…">
+<p role="status" id="count"></p>
+<div id="results"></div>
+<noscript><a href="https://github.com/revnu-app/awesome-b2b-buying-signals">Read the full directory on GitHub</a></noscript>
+<section><h2>Keep a private shortlist</h2>
+<p>The optional spreadsheet checks your own research for duplicate companies, old events and missing evidence. It starts with five fictional rows. Replace them with your own companies and set the review date. No messages are sent.</p>
+<a class="cta" href="https://raw.githubusercontent.com/revnu-app/awesome-b2b-buying-signals/main/Revnu-prospect-research.xlsx" target="_blank" rel="noopener">Download the free spreadsheet ↓</a>
+<p><a href="https://github.com/revnu-app/awesome-b2b-buying-signals/blob/main/guide.md" target="_blank" rel="noopener">Follow the worked example</a></p></section>
+<section><h2>Prefer to start with a list of companies?</h2>
+<p>Tell Revnu who you sell to, what changed and who to exclude. Ask for the source and date for every company so you can check the evidence.</p>
+<a class="cta" id="revnu" href="https://revnu.com/tools/find-clients?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=buying_signals&amp;utm_content=guide_end" target="_blank" rel="noopener">Find customers with Revnu ↗</a></section>
+</main>
+<footer><span>Curated by Revnu · Public sources and fictional examples</span><a href="https://github.com/revnu-app/awesome-b2b-buying-signals/blob/main/signals.csv" target="_blank" rel="noopener">Get the source data</a></footer>
+<script src="sources.js"></script>
+<script>
+const results=document.querySelector('#results'),search=document.querySelector('input'),nav=document.querySelector('nav');
+let filter='All';
+function el(parent,tag,value){const item=document.createElement(tag);item.textContent=value;parent.append(item);return item}
+function render(){
+ const term=search.value.trim().toLowerCase();
+ const rows=sources.filter(r=>(filter==='All'||r.Category===filter)&&Object.values(r).join(' ').toLowerCase().includes(term));
+ document.querySelector('#count').textContent=rows.length?rows.length+' of '+sources.length+' sources':'No matches. Try another topic or clear the search.';
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.textContent===filter));
+ results.replaceChildren();
+ for(const r of rows){
+  const article=el(results,'article',''),left=el(article,'div',''),right=el(article,'div','');
+  const a=el(el(left,'h3',''),'a',r.Source+' ↗');a.href=r.URL;a.target='_blank';a.rel='noopener';
+  el(left,'small',r.Category+' · '+r.Coverage);el(left,'small','Checked '+r.Checked);
+  el(right,'p',r['What to check']);el(right,'p',r['Buyer role']+' · '+r['Example hypothesis']);
+  el(right,'small','Watch out. '+r['False positive']);
+ }
+}
+for(const name of ['All',...new Set(sources.map(x=>x.Category))]){
+ const b=el(nav,'button',name);b.onclick=()=>{filter=name;render()};
+}
+if(new URLSearchParams(location.search).get('via')==='google_sites'){
+ const cta=document.querySelector('#revnu'),url=new URL(cta.href);url.searchParams.set('utm_source','google_sites');cta.href=url;
+}
+search.oninput=render;render();
+</script>
+</body>
+</html>

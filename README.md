@@ -1,6 +1,6 @@
 # Awesome B2B Buying Signals
 
-**[Find companies that need what you sell with Revnu](https://revnu.com/tools/find-clients?utm_source=github&utm_medium=referral&utm_campaign=buying_signals&utm_content=readme_top)** · [See a worked example](guide.md) · [Download the optional spreadsheet](https://raw.githubusercontent.com/revnu-app/awesome-b2b-buying-signals/main/Revnu-prospect-research.xlsx)
+**[Find companies that need what you sell with Revnu](https://revnu.com/tools/find-clients?utm_source=github&utm_medium=referral&utm_campaign=buying_signals&utm_content=readme_top)** · [Search the directory](https://revnu-app.github.io/awesome-b2b-buying-signals/) · [See a worked example](guide.md) · [Download the optional spreadsheet](https://raw.githubusercontent.com/revnu-app/awesome-b2b-buying-signals/main/Revnu-prospect-research.xlsx)
 
 A buying signal is a public change that gives you a reason to investigate a company. A swim school opening a second pool might need help scheduling coaches. It might also have solved that problem already.
 

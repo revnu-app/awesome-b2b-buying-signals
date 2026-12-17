@@ -1,5 +1,6 @@
 """Regenerate the directory in README.md from signals.csv using Python 3."""
 import csv
+import json
 from itertools import groupby
 from pathlib import Path
 
@@ -30,3 +31,7 @@ for category, group in groupby(rows, key=lambda row: row["Category"]):
         )
 sections.append("## Add a source\n\n[Suggest a public source](CONTRIBUTING.md) with a concrete example and one way to rule it out. For related workflows, see [Awesome AI Growth Agents](https://github.com/revnu-app/awesome-ai-growth-agents).")
 readme.write_text("\n\n".join(sections) + "\n", encoding="utf-8")
+(root / "docs" / "sources.js").write_text(
+    "const sources = " + json.dumps(rows, ensure_ascii=False, indent=2) + ";\n",
+    encoding="utf-8",
+)
